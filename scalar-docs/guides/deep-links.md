@@ -172,6 +172,8 @@ This is a structural example, not an active selection. Check `data.pointsMatched
 
 The [bet-slip generation workflow](/guides/bet-slips), available to Free API and Enterprise API, returns its own links. For Free content partner requests, generation carries your partner attribution into those links. Publish the returned bet-slip URLs as provided. The manual suffix step above applies to generic `/deeplink/odds/` URLs from odds or standard deep-link responses.
 
+If your partner site is configured for Gambly embeds, follow the [sportsbook button guide](/guides/bet-slips#embed-a-sportsbook-button) to request an iframe URL.
+
 ## Verify from your site
 
 The key management page includes a live-link tester for real DraftKings and FanDuel examples when available. Its example links already contain your code. Use the lifetime tracker to check the integration: open a link, refresh the tracker, and confirm the count increases and the local last-click time changes.
