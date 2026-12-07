@@ -65,6 +65,32 @@ curl --fail-with-body --connect-timeout 5 --max-time 20 \
 
 Status responses also use a direct object. A request remains associated with its owner; use the same account's key when polling.
 
+### Embed a sportsbook button
+
+If your Gambly partner is registered for embeds, send the optional `deeplinkEmbed=true` query parameter when polling. The page that embeds the button must be on your partner's publisher origin allowlist.
+
+```bash
+curl --fail-with-body --connect-timeout 5 --max-time 20 \
+  --header "X-Api-Key: ${UNABATED_API_KEY}" \
+  "${UNABATED_API_BASE_URL:?Set UNABATED_API_BASE_URL to https://data.unabated.com}/api/v1/bet/status/${UNABATED_REQUEST_ID}?deeplinkEmbed=true"
+```
+
+When the status is `Complete`, look for a URL with an `/embed/deeplink/` path in `betSlips[].deepLink` for a full slip or `betSlips[].betslipBets[].deepLink.url` for an individual selection. Use the full URL returned by the server as your iframe's `src`. Replace the example URL below with that value.
+
+```html
+<iframe
+  src="https://gambly.com/embed/deeplink/example-partner/deeplink-cache-example"
+  title="Open bet in sportsbook"
+  width="260"
+  height="56"
+  style="border:0; background:transparent; color-scheme:light"
+></iframe>
+```
+
+The button opens the sportsbook in a new tab, and Gambly records the click with the link's existing attribution. Keep your API key on your server.
+
+Omitting `deeplinkEmbed` or setting it to `false` returns standard cached redirect URLs. With `true`, links that are ineligible for embedding still return their standard URLs. Use those as regular links.
+
 ## Complete lifecycle example
 
 These server-side examples use a two-second poll interval as a client recommendation, not an endpoint limit. They stop after a bounded wait and do not automatically resubmit a generation request after a timeout, which could create duplicate work.
