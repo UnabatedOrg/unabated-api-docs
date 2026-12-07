@@ -94,6 +94,7 @@ test('prose URL rewriting preserves code and does not rewrite hostname suffixes'
   assert.equal(canonicalizeOrigins('https://data-sandbox.unabated.com.evil.invalid/path'), 'https://data-sandbox.unabated.com.evil.invalid/path');
   const multiTick = '``foo ` [link](/keep) bar``';
   assert.equal(canonicalize(multiTick, '/start/quickstart'), multiTick);
+  assert.equal(canonicalize('First line\r\nSecond line'), 'First line\nSecond line');
 });
 
 test('actual Scalar renderers produce deterministic complete exports and fail before writes', async t => {
