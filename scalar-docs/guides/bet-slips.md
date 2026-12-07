@@ -70,16 +70,18 @@ Status responses also use a direct object. A request remains associated with its
 If your Gambly partner is registered for embeds, send the optional `deeplinkEmbed=true` query parameter when polling. The page that embeds the button must be on your partner's publisher origin allowlist.
 
 ```bash
-curl --fail-with-body --connect-timeout 5 --max-time 20 \
+api_base="${UNABATED_API_BASE_URL:?Set UNABATED_API_BASE_URL}"
+curl --fail-with-body --connect-timeout 5 --max-time 20 --get \
   --header "X-Api-Key: ${UNABATED_API_KEY}" \
-  "${UNABATED_API_BASE_URL:?Set UNABATED_API_BASE_URL to https://data.unabated.com}/api/v1/bet/status/${UNABATED_REQUEST_ID}?deeplinkEmbed=true"
+  --data-urlencode "deeplinkEmbed=true" \
+  "${api_base}/api/v1/bet/status/${UNABATED_REQUEST_ID}"
 ```
 
 When the status is `Complete`, look for a URL with an `/embed/deeplink/` path in `betSlips[].deepLink` for a full slip or `betSlips[].betslipBets[].deepLink.url` for an individual selection. Use the full URL returned by the server as your iframe's `src`. Replace the example URL below with that value.
 
 ```html
 <iframe
-  src="https://gambly.com/embed/deeplink/example-partner/deeplink-cache-example"
+  src="https://gambly.com/embed/deeplink/your-partner/deeplink-cache-demo"
   title="Open bet in sportsbook"
   width="260"
   height="56"
