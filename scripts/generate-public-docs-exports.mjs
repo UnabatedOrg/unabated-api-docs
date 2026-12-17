@@ -55,7 +55,7 @@ export function canonicalize(text, route = '/') {
   let fence;
   const result = [], buffer = [];
   const flush = () => { if (buffer.length) result.push(prose(buffer.splice(0).join('\n'))); };
-  for (const line of canonicalizeOrigins(text).split('\n')) {
+  for (const line of canonicalizeOrigins(text).replace(/\r\n/g, '\n').split('\n')) {
     const marker = line.match(/^ {0,3}(`{3,}|~{3,})/);
     if (marker) {
       if (!fence) { flush(); fence = marker[1]; }
