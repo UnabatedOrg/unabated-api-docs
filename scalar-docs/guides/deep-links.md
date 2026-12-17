@@ -199,7 +199,7 @@ curl --fail-with-body --get 'https://data.unabated.com/api/v1/affiliate/clicks' 
   --data-urlencode 'endDate=2026-11-30'
 ```
 
-The November report returns `totalClicks` and breaks down the same clicks by day (`byDay`), month (`byMonth`), source (`bySource`), sportsbook (`bySportsbook`), and creator (`byCreators`). Clicks without a creator ID appear under `not_set`.
+For this example, `totalClicks` counts all clicks in November 2026. Use `byDay`, `byMonth`, `bySource`, and `bySportsbook` to explore the same clicks from different angles. Adding those breakdowns together would count each click more than once.
 
 - **`200` with zero clicks** means the group is linked and no clicks have been reported for those dates. Reports can lag behind the lifetime tracker.
 - **`403 affiliate_group_not_linked`** means the key has no active affiliate group link. Confirm you're using the linked key or ask the partnerships team to check the setup.
