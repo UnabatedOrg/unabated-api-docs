@@ -62,6 +62,10 @@ button.ua-textlink { background: transparent; border: 0; padding: 0; cursor: poi
 .ua-warn { background: #302719; border-color: #5d4930; }
 .ua-warn .ua-icon { color: #eabd76; }
 .ua-warn strong { color: #edce9e; }
+.ua-affiliate-setup { border-left: 4px solid #eabd76; }
+.ua-affiliate-setup p { color: #f2e8d7; line-height: 1.55; }
+.ua-affiliate-setup strong { display: block; margin-bottom: 6px; font-size: 16px; }
+.ua-affiliate-setup a { color: #edce9e; text-decoration: underline; }
 .ua-quickstart .ua-small { font-size: 13px; margin-top: 12px; }
 .ua-response { border: 1px solid #29394b; border-radius: 8px; margin-top: 20px; overflow: hidden; }
 .ua-response summary { padding: 15px; font-size: 14px; color: #d9e4f0; cursor: pointer; }

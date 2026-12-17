@@ -1,6 +1,8 @@
 # Publish and test tracked deep links
 
-**Available for: Free API · Enterprise API.** Standard deep links cover the sportsbooks available for your API tier. Concierge API does not include `GET /deeplink` or the bet-slip generation and status workflow. Partner attribution is required to receive credit for Free API content partner traffic.
+**Deep link generation: Free API · Enterprise API.** Standard deep links cover the sportsbooks available for your API tier. Concierge API does not include `GET /deeplink` or the bet-slip generation and status workflow. Partner attribution is required to receive credit for Free API content partner traffic.
+
+[Affiliate click reports](#affiliate-click-reports) are available on all API tiers after setup with our partnerships team.
 
 A deep link opens a sportsbook with a specific selection or bet slip. Use the link returned by the API; do not construct a sportsbook's private URL format yourself. Destination availability and prices can change before a user opens the link.
 
@@ -178,4 +180,24 @@ The key management page includes a live-link tester for real DraftKings and FanD
 
 Also test a link **published from your actual platform**, not only the tester. A template, redirect, link shortener, or publishing tool may alter the URL. Inspect the final published link to confirm your `utm_campaign` survives that path.
 
-Lifetime clicks are a practical integration check. Affiliate reporting uses its own reporting pipeline and can update later; a reporting delay does not mean you should repeatedly create new partner codes or change your links.
+## Affiliate click reports
+
+<scalar-callout type="warning">
+**Partners and affiliates only — setup required**
+
+Contact the partnerships team at [api@gambly.com](mailto:api@gambly.com) to set up an affiliate relationship and link your API key to your Gambly affiliate group. A partner code alone does not enable reporting.
+</scalar-callout>
+
+Use `GET /api/v1/affiliate/clicks` to see how many times people clicked your group's Gambly deep links. Send the linked Free, Concierge, or Enterprise API key in `X-Api-Key`. Both dates are required. Use `YYYY-MM-DD` and include up to 366 days, counting both the start and end dates in UTC.
+
+```bash
+curl --fail-with-body --get 'https://data.unabated.com/api/v1/affiliate/clicks' \
+  --header "X-Api-Key: ${UNABATED_API_KEY}" \
+  --data-urlencode 'startDate=2026-11-01' \
+  --data-urlencode 'endDate=2026-11-30'
+```
+
+For this example, `totalClicks` counts all clicks in November 2026. Use `byDay`, `byMonth`, `bySource`, and `bySportsbook` to explore the same clicks from different angles. Adding those breakdowns together would count each click more than once.
+
+- **`200` with zero clicks** means the group is linked and no clicks have been reported for those dates. Reports can lag behind the lifetime tracker.
+- **`403 affiliate_group_not_linked`** means the key has no active affiliate group link. Confirm you're using the linked key or ask the partnerships team to check the setup.
