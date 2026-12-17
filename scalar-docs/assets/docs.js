@@ -80,7 +80,7 @@
         note.className = 'ua-note ua-warn ua-affiliate-setup';
         note.setAttribute('role', 'note');
         note.innerHTML = `<p><strong>Partners and affiliates only — setup required</strong>
-          Contact the Unabated partnerships team to set up an affiliate relationship and link your API key to your Gambly affiliate group.
+          Contact the partnerships team at <a href="mailto:api@gambly.com">api@gambly.com</a> to set up an affiliate relationship and link your API key to your Gambly affiliate group.
           A partner code alone does not enable reporting.
           <a href="/guides/deep-links#affiliate-click-reports">View a sample request</a></p>`;
         description.prepend(note);

@@ -187,7 +187,7 @@ Also test a link **published from your actual platform**, not only the tester. A
 <scalar-callout type="warning">
 **Partners and affiliates only — setup required**
 
-Contact the Unabated partnerships team to set up an affiliate relationship and link your API key to your Gambly affiliate group. A partner code alone does not enable reporting.
+Contact the partnerships team at [api@gambly.com](mailto:api@gambly.com) to set up an affiliate relationship and link your API key to your Gambly affiliate group. A partner code alone does not enable reporting.
 </scalar-callout>
 
 Use `GET /api/v1/affiliate/clicks` to see how many times people clicked your group's Gambly deep links. Send the linked Free, Concierge, or Enterprise API key in `X-Api-Key`. Both dates are required. Use `YYYY-MM-DD` and include up to 366 days, counting both the start and end dates in UTC.
