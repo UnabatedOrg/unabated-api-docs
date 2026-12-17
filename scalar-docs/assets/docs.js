@@ -72,9 +72,21 @@
         render(root);
       }
     });
-    // Multi-page Scalar Docs does not forward modelsSectionLabel. This is the
-    // response schema index, distinct from the NFL model endpoint.
     if (location.pathname.startsWith('/reference')) {
+      // Keep the setup requirement above the generated tier list for this operation.
+      const description = document.querySelector('section[id$="/GET/api/v1/affiliate/clicks" i] .operation-description');
+      if (description && !description.querySelector('.ua-affiliate-setup')) {
+        const note = document.createElement('div');
+        note.className = 'ua-note ua-warn ua-affiliate-setup';
+        note.setAttribute('role', 'note');
+        note.innerHTML = `<p><strong>Partners and affiliates only — setup required</strong>
+          Contact the Unabated partnerships team to set up an affiliate relationship and link your API key to your Gambly affiliate group.
+          A partner code alone does not enable reporting.
+          <a href="/guides/deep-links#affiliate-click-reports">View a sample request</a></p>`;
+        description.prepend(note);
+      }
+      // Multi-page Scalar Docs does not forward modelsSectionLabel. This is the
+      // response schema index, distinct from the NFL model endpoint.
       document.querySelectorAll('aside.t-doc__sidebar button[aria-expanded] > div').forEach(el => {
         if (el.classList.contains('group/button-label') && el.textContent.trim() === 'Models') {
           el.textContent = 'Schemas';

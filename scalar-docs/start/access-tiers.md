@@ -9,6 +9,7 @@ Build with REST odds and the workflows included in your API tier. Free API and E
 | Sportsbooks | Included provider set | All books within the five supported leagues | As contracted |
 | Odds polling | One request every five seconds per key, shared across odds endpoints | Subject to your access policy | Subject to your access policy |
 | Standard deep-link generation (`GET /deeplink`) | Included | Not included | Available |
+| [Affiliate click reports](/guides/deep-links#affiliate-click-reports) | Linked partners only | Linked partners only | Linked partners only |
 | Bet-slip generation and status | Included | Not included | Available |
 | Server-Sent Events (SSE) | Not included | Included | Available |
 | NBA news and additional datasets | Not included | Not included | As contracted |
