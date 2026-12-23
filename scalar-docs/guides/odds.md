@@ -151,17 +151,6 @@ Kalshi lines and their alternates carry the Kalshi market they come from, so you
 
 `side` is `yes` or `no`: the side of that market a bet on this line buys. The field is absent for every other source. It can also be absent on a Kalshi line when the exact market is not certain. Do not guess the ticker or reuse an earlier one in that case. When a line's points move, its ticker changes too, so always read both from the same response.
 
-### Unabated fair price
-
-When your API access includes edge data, a line or alternate with a fair price also carries:
-
-| Field | Meaning |
-| --- | --- |
-| `unabatedPriceAtBook` | Unabated fair price in American odds, at that line's own `points`. It can have decimals. |
-| `pegModifiedOn` | When that fair price was last computed, in UTC. |
-
-These are the same fields the [stream](/guides/streaming/events-and-filters#edge-fields) sends. Both are absent when there is no current fair price.
-
 Use the returned `deepLink` when available. The separate `GET /deeplink` generation endpoint is available to Free API and Enterprise API, not Concierge API; Concierge integrations can display odds without calling it. For Free content partners, add the partner code before publishing; the [deep-link guide](/guides/deep-links) shows the complete process. A link resolves the destination at click time; the sportsbook can have changed its price or availability since your response.
 
 ## Freshness and empty boards

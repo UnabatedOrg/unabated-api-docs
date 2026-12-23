@@ -1,11 +1,10 @@
 # Changelog
 
-## Kalshi contracts and fair prices
+## Kalshi contracts
 
 - Kalshi lines and alternates carry `kalshi`, the market ticker and side behind the line, on the REST odds board and the stream.
-- The REST odds board carries `unabatedPriceAtBook` and `pegModifiedOn` for API access that includes edge data. The stream already sent them.
 
-See [prices, alternates, and links](/guides/odds#prices-alternates-and-links).
+See [Kalshi contracts](/guides/odds#kalshi-contracts).
 
 ## Free partner API and live streaming
 
