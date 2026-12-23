@@ -1,10 +1,10 @@
 # Changelog
 
-## Kalshi contracts
+## Exchange contracts
 
-- Kalshi lines and alternates carry `kalshi`, the market ticker and side behind the line, on the REST odds board and the stream.
+- Kalshi lines and alternates carry `sourceKey`, the Kalshi market ticker, and `sourceSide`, `yes` or `no`, on the REST odds board and the stream. Other sources do not have these fields yet.
 
-See [Kalshi contracts](/guides/odds#kalshi-contracts).
+See [exchange contracts](/guides/odds#exchange-contracts).
 
 ## Free partner API and live streaming
 
