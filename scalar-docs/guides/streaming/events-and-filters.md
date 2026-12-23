@@ -170,6 +170,10 @@ For each streamed line, `alternateLines` carries that line's full current altern
 
 `liquidity` is the dollar stake available at the displayed price, before fees, on exchanges and prediction markets (Novig, Kalshi, Polymarket, Polymarket US, ProphetX). Sportsbooks send `0` or `null`. No traded volume or handle is provided.
 
+### Kalshi contracts
+
+Every streamed line and alternate has a `kalshi` field. On Kalshi lines it is the Kalshi market behind the line, `{"ticker": "KXNBATOTAL-26DEC23BOSNYK-223", "side": "yes"}`, where `side` is the side of that market a bet on this line buys. It is `null` for every other source, and on a Kalshi line when the exact market is not certain. A `null` clears the previous value: when a line's points move, the old ticker no longer applies. See [Kalshi contracts on the odds board](/guides/odds#kalshi-contracts).
+
 ### Edge fields
 
 When your API access includes edge data, streamed lines and alternates also carry these fields. These fields are newer than the rest of the line shape and may change.
