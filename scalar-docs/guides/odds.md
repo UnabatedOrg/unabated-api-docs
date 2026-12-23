@@ -143,7 +143,7 @@ for league in ((body.get('data') or {}).get('odds') or {}).values():
 
 ### Exchange contracts
 
-Add `includeSourceKeys=true` to the odds request to get `sourceKey` and `sourceSide` on each line. Without it, both fields are left out.
+Use `GET /market/{league}/{marketType}/odds/source-keys` to get the same board with `sourceKey` and `sourceSide` added. The regular `/odds` board does not have these fields.
 
 `sourceKey` is the exchange's own ID for the contract behind a line, and `sourceSide` is the side of that contract a bet on the line buys. Use them to load the exchange's order book or to place an order with your own exchange account.
 
