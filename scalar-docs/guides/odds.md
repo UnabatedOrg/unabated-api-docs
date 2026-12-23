@@ -141,6 +141,21 @@ for league in ((body.get('data') or {}).get('odds') or {}).values():
 
 `alternateLines` contains alternate points/prices for the selection. Read each alternate's own `points`, `price`, status, and `deepLink`. Do not attach the main line's URL to an alternate with different points.
 
+### Exchange contracts
+
+Use `GET /market/{league}/{marketType}/odds/source-keys` to get the same board with `sourceKey` and `sourceSide` added. The regular `/odds` board does not have these fields.
+
+`sourceKey` is the exchange's own ID for the contract behind a line, and `sourceSide` is the side of that contract a bet on the line buys. Use them to load the exchange's order book or to place an order with your own exchange account.
+
+**Only Kalshi lines have these fields today.** For Kalshi, `sourceKey` is the market ticker and `sourceSide` is `yes` or `no`:
+
+```json
+"sourceKey": "KXNBATOTAL-26DEC23BOSNYK-223",
+"sourceSide": "yes"
+```
+
+Each alternate has its own values. Both fields are absent for every other source, and on a Kalshi line when the exact contract is not certain. Do not guess the ticker or reuse an earlier one in that case. When a line's points move, its contract changes too, so always read them from the same response.
+
 Use the returned `deepLink` when available. The separate `GET /deeplink` generation endpoint is available to Free API and Enterprise API, not Concierge API; Concierge integrations can display odds without calling it. For Free content partners, add the partner code before publishing; the [deep-link guide](/guides/deep-links) shows the complete process. A link resolves the destination at click time; the sportsbook can have changed its price or availability since your response.
 
 ## Freshness and empty boards

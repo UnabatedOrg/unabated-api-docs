@@ -170,6 +170,14 @@ For each streamed line, `alternateLines` carries that line's full current altern
 
 `liquidity` is the dollar stake available at the displayed price, before fees, on exchanges and prediction markets (Novig, Kalshi, Polymarket, Polymarket US, ProphetX). Sportsbooks send `0` or `null`. No traded volume or handle is provided.
 
+### Exchange contracts
+
+Add `includeSourceKeys=true` to the returned `streamUrl` to get two more fields on each line. The URL already has a `token` parameter, so append `&includeSourceKeys=true`. Without it, both fields are left out.
+
+Every streamed line and alternate then has `sourceKey`, the exchange's own ID for the contract behind it, and `sourceSide`, the side of that contract a bet on the line buys. Only Kalshi lines fill them today: `sourceKey` is the Kalshi market ticker, such as `KXNBATOTAL-26DEC23BOSNYK-223`, and `sourceSide` is `yes` or `no`.
+
+Both are `null` for every other source, and on a Kalshi line when the exact contract is not certain. A `null` clears the previous value: when a line's points move, the old ticker no longer applies. See [exchange contracts on the odds board](/guides/odds#exchange-contracts).
+
 ### Edge fields
 
 When your API access includes edge data, streamed lines and alternates also carry these fields. These fields are newer than the rest of the line shape and may change.

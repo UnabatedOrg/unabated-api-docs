@@ -1,5 +1,11 @@
 # Changelog
 
+## Exchange contracts
+
+- Use `GET /market/{league}/{marketType}/odds/source-keys`, or add `includeSourceKeys=true` to the stream URL, to get `sourceKey`, the Kalshi market ticker, and `sourceSide`, `yes` or `no`, on Kalshi lines and alternates. Other sources do not have values yet. Existing requests and streams do not change.
+
+See [exchange contracts](/guides/odds#exchange-contracts).
+
 ## Free partner API and live streaming
 
 - Self-service content partner onboarding and API key management.
