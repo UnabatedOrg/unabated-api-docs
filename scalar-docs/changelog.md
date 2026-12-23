@@ -2,7 +2,7 @@
 
 ## Exchange contracts
 
-- Kalshi lines and alternates carry `sourceKey`, the Kalshi market ticker, and `sourceSide`, `yes` or `no`, on the REST odds board and the stream. Other sources do not have these fields yet.
+- Add `includeSourceKeys=true` to the odds request or the stream URL to get `sourceKey`, the Kalshi market ticker, and `sourceSide`, `yes` or `no`, on Kalshi lines and alternates. Other sources do not have values yet. Responses do not change unless you add the parameter.
 
 See [exchange contracts](/guides/odds#exchange-contracts).
 
