@@ -1,5 +1,11 @@
 # Changelog
 
+## Exchange contracts
+
+- Use `GET /market/{league}/{marketType}/odds/source-keys`, or add `includeSourceKeys=true` to the stream URL, to get `sourceKey`, the exchange's own ID for the contract, on Kalshi, Polymarket US, Novig and ProphetX lines and alternates. Kalshi and Polymarket US lines also get `sourceSide`, `yes` or `no`. Existing requests and streams do not change.
+
+See [exchange contracts](/guides/odds#exchange-contracts).
+
 ## Free partner API and live streaming
 
 - Self-service content partner onboarding and API key management.
